@@ -1,0 +1,43 @@
+
+name: Refresh Anchor Point Lake Levels
+
+on:
+  schedule:
+    - cron: '0 6,12 * * *'
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Refresh lake levels
+        env:
+          REFRESH_URL: https://api.anchorpointfishing.com/refresh
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          req = urllib.request.Request(
+              os.environ["REFRESH_URL"],
+              headers={"User-Agent": "AnchorPointScheduler/1.0"}
+          )
+
+          with urllib.request.urlopen(req, timeout=90) as response:
+              data = json.load(response)
+
+          if data.get("error") or data.get("source") != "fresh":
+              raise SystemExit(f"Refresh failed: {data}")
+
+          if not data.get("lakes"):
+              raise SystemExit("Refresh returned no lakes")
+
+          print(f"Successfully refreshed {len(data['lakes'])} lakes")
+          PY
