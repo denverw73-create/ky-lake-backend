@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from scraper import scrape_lakes
+from business import router as business_router, public_sponsors
 
 # -----------------------------
 # Files / cache settings
@@ -40,6 +41,7 @@ app.add_middleware(
         # optional local dev
         "http://localhost:3000",
         "http://localhost:5173",
+        "http://127.0.0.1:8000",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -212,4 +214,16 @@ def sponsors():
     Replace with your real sponsor store/logic when ready.
     """
     # Return an empty list (your frontend already handles "no sponsors" gracefully)
-    return []
+    return public_sponsors()
+
+
+# New business features (disabled unless configured)
+app.include_router(business_router)
+
+# Only expose the bundled staging frontend in explicit local-test mode.
+from business import local
+from fastapi.responses import FileResponse
+if local():
+    @app.get("/preview", include_in_schema=False)
+    def local_preview():
+        return FileResponse(BASE_DIR.parent / "frontend" / "index.html")

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anchor Point Fishing | Owner Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1a;--surface:#101b29;--surface2:#142233;--line:#26364a;--text:#e8eef5;--muted:#a3b4c7;--accent:#46b1df;--blue:#2289bc;--green:#53d2a0;--red:#ff8d8d;--gold:#f6c671;--radius:14px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button,a,input,textarea,select{outline-offset:3px}button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:240px 1fr}.sidebar{position:sticky;top:0;align-self:start;height:100vh;border-right:1px solid var(--line);background:#0b1420;padding:26px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-symbol{width:44px;height:44px;border-radius:12px;background:#17364a;color:#83d5f6;display:grid;place-items:center;font-size:25px}.brand strong{display:block;font-size:16px;letter-spacing:-.02em}.brand small{color:var(--muted);font-size:12px}.nav{display:grid;gap:5px}.nav button{width:100%;display:flex;align-items:center;gap:10px;background:none;color:var(--muted);border:0;border-radius:9px;padding:12px;text-align:left;font-weight:600}.nav button:hover,.nav button.active{background:#183249;color:#9bdcff}.nav button .nav-symbol{width:24px;text-align:center;font-size:16px}.sidebar .bottom{margin-top:auto;padding:12px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.main{min-width:0;padding:28px 34px 48px;max-width:1560px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.topbar h1{font-size:28px;letter-spacing:-.045em;margin:0}.topbar p{margin:3px 0 0;color:var(--muted)}.preview{display:flex;align-items:center;gap:8px;background:#282416;color:#f6d889;border:1px solid #55492b;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:650}
+.notice{background:#143040;border:1px solid #2d5266;color:#c4e6f7;padding:12px 15px;margin-bottom:22px;color:#cce9f7;border-radius:9px;font-size:14px}.notice strong{color:#fff}.section{display:none}.section.active{display:block}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.metric{padding:18px}.metric .label{color:var(--muted);font-size:13px}.metric .value{display:block;font-size:31px;letter-spacing:-.05em;font-weight:780;margin-top:6px;line-height:1.2}.metric .hint{color:var(--muted);font-size:12px;margin-top:8px}.metric .green{color:var(--green)}.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px}.panel{padding:20px;margin-bottom:16px}.two-col .panel{margin-bottom:0}.panel-head,.heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}.panel-head h2,.heading-row h2{font-size:18px;letter-spacing:-.025em;margin:0}.panel h3{margin:0 0 10px;font-size:16px}.muted,.sub{color:var(--muted);font-size:13px}.panel-head .sub,.heading-row .sub{margin:3px 0 0}.button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;padding:9px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:13px;white-space:nowrap}.button.primary{background:#1879ad;border-color:#258cc2;color:#fff}.button:hover{filter:brightness(1.15)}.button.danger{color:var(--red)}.button.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.button:disabled{opacity:.45;cursor:not-allowed}.bar-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:165px;border-bottom:1px solid var(--line);padding:6px 0 0}.bar-col{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:165px;min-width:0}.bar{background:linear-gradient(180deg,#60c1e8,#1f6c9f);border-radius:6px 6px 0 0;width:75%;max-width:48px;min-height:3px}.bar-num{font-size:12px;color:var(--muted)}.bar-labels{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.bar-labels span{flex:1;text-align:center;color:var(--muted);font-size:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:none}.item h4{font-size:14px;margin:0}.item p{margin:3px 0 0}.badge{border-radius:999px;font-size:11px;font-weight:750;padding:4px 8px;white-space:nowrap;background:#243447;color:#c6d7ec;display:inline-block}.badge.pending,.badge.draft,.badge.unpaid{background:#47381e;color:#f9cf73}.badge.published,.badge.active,.badge.paid{background:#174132;color:#8de8bf}.badge.rejected,.badge.paused,.badge.cancelled{background:#432e36;color:#ffc0c0}.badge.featured{background:#193d59;color:#9ddaef}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;min-width:660px;width:100%;text-align:left}th,td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:none}th{font-size:11px;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);font-weight:700;background:#132132;white-space:nowrap}td{font-size:13px}td strong{font-size:14px;display:block;overflow-wrap:anywhere}td small{font-size:12px;color:var(--muted)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}input,select,textarea{color:var(--text);background:#0a1422;border:1px solid var(--line);border-radius:8px;padding:10px 11px;min-width:0}input[type=search]{width:min(100%,300px)}.filters select{max-width:100%}.empty{padding:24px;text-align:center;color:var(--muted)}.kpi-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi-pair div{border:1px solid var(--line);border-radius:9px;padding:14px;background:#0c1724}.kpi-pair strong{display:block;font-size:24px;letter-spacing:-.04em}.progress-row{display:grid;grid-template-columns:1fr 2fr 55px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.progress-row:last-child{border:0}.track{height:8px;border-radius:5px;background:#27384b;overflow:hidden}.fill{height:100%;border-radius:5px;background:#4bb3db}.align-right{text-align:right}.revenue-note{font-size:13px;color:var(--muted);margin:12px 0 0}.dialog{width:min(680px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--text);background:var(--surface);border-radius:15px;border:1px solid var(--line);padding:0}dialog::backdrop{background:#000b}.dialog-inner{padding:22px}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}.dialog-head h2{margin:0;font-size:21px;letter-spacing:-.03em}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px;font-size:13px;font-weight:650;min-width:0}.field input,.field select,.field textarea{width:100%}.field.full{grid-column:1/-1}.form-actions{border-top:1px solid var(--line);padding-top:16px;margin-top:18px;justify-content:flex-end;display:flex;gap:8px}.toast{position:fixed;bottom:20px;right:20px;max-width:calc(100% - 40px);color:#d9f8eb;background:#154936;border:1px solid #388c6a;border-radius:9px;padding:11px 16px;z-index:20;box-shadow:0 8px 25px #0006}.toast[hidden]{display:none}.summary-line{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:12px 0}.summary-line:last-child{border:0}.summary-line strong{white-space:nowrap}
+@media(max-width:1100px){.layout{grid-template-columns:190px 1fr}.main{padding:24px 20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:680px){.layout{display:block}.sidebar{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px;gap:10px}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{width:auto;white-space:nowrap;padding:10px}.nav-symbol,.sidebar .bottom{display:none}.main{padding:16px 12px}.topbar h1{font-size:24px}.metrics{gap:8px}.metric{padding:13px}.metric .value{font-size:25px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .field.full{grid-column:auto}.progress-row{grid-template-columns:1fr 1fr 42px}.dialog-inner{padding:16px}.bar-num{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-symbol" aria-hidden="true">⚓</div><div><strong>Anchor Point Fishing</strong><small>Owner console</small></div></div>
+  <nav class="nav" aria-label="Owner navigation">
+    <button type="button" data-tab="overview" class="active"><span class="nav-symbol">▦</span>Overview</button>
+    <button type="button" data-tab="tournaments"><span class="nav-symbol">▤</span>Tournaments</button>
+    <button type="button" data-tab="sponsors"><span class="nav-symbol">◇</span>Sponsors</button>
+    <button type="button" data-tab="inquiries"><span class="nav-symbol">✉</span>Inquiries</button><button type="button" data-tab="analytics"><span class="nav-symbol">↗</span>Analytics</button>
+    <button type="button" data-tab="revenue"><span class="nav-symbol">$</span>Revenue</button>
+  </nav>
+  <div class="bottom">Secure owner console<br>Staging configuration</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><h1 id="page-title">Overview</h1><p id="page-subtitle">Manage the business from one place.</p></div><div class="actions"><div class="preview">● Staging · Authenticated owner</div><button id="logout" class="button">Sign out</button></div></header>
+<div class="notice"><strong>Staging owner console:</strong> Records are stored on the configured server. Public listings appear only after approval. Page views are raw counts, not unique visitors. No payments are processed here.</div>
+<section id="overview" class="section active">
+ <div class="metrics" id="overview-metrics"></div>
+ <div class="two-col">
+   <div class="panel"><div class="panel-head"><div><h2>Website activity</h2><p class="sub">Daily page views · 7 days</p></div><button class="button" data-go="analytics">View analytics</button></div><div id="overview-chart"></div></div>
+   <div class="panel"><div class="panel-head"><div><h2>Needs your attention</h2><p class="sub">Review organizer submissions and sponsors</p></div></div><div id="attention"></div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Upcoming tournaments</h2><p class="sub">Approved and pending listings</p></div><button class="button primary" data-new="tournament">+ Add tournament</button></div><div id="upcoming"></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Sponsor revenue</h2><p class="sub">Estimated monthly recurring revenue from active contracts</p></div><button class="button" data-go="revenue">View revenue</button></div><div id="overview-revenue"></div></div>
+</section>
+<section id="tournaments" class="section">
+ <div class="heading-row"><div><h2>Manage tournament listings</h2><p class="sub">Review, edit, approve, feature or remove events.</p></div><button class="button primary" data-new="tournament">+ Add tournament</button></div>
+ <div class="panel"><div class="filters"><input type="search" id="t-search" placeholder="Search name, lake, ramp…" aria-label="Search tournaments"><select id="t-filter" aria-label="Filter tournaments"><option value="all">All statuses</option><option>Pending</option><option>Published</option><option>Draft</option><option>Rejected</option></select></div><div id="tournament-table"></div></div>
+</section>
+<section id="sponsors" class="section">
+ <div class="heading-row"><div><h2>Sponsor management</h2><p class="sub">Manage packages, ad placements and contact details.</p></div><button class="button primary" data-new="sponsor">+ Add sponsor</button></div>
+ <div class="metrics" id="sponsor-metrics"></div>
+ <div class="panel"><div class="filters"><input type="search" id="s-search" placeholder="Search sponsor or lake…" aria-label="Search sponsors"><select id="s-filter" aria-label="Sponsor status"><option value="all">All statuses</option><option>Active</option><option>Pending</option><option>Paused</option></select></div><div id="sponsor-table"></div></div>
+</section>
+<section id="inquiries" class="section"><div class="panel"><div class="panel-head"><div><h2>Sponsorship inquiries</h2><p class="sub">Requests submitted through the fishing website.</p></div></div><div id="inquiry-table"></div></div></section><section id="analytics" class="section">
+ <div class="heading-row"><div><h2>Website analytics</h2><p class="sub">Recorded page views and advertisement interactions.</p></div><button class="button" id="export-analytics">Export CSV</button></div>
+ <div class="metrics" id="analytics-metrics"></div>
+ <div class="two-col"><div class="panel"><div class="panel-head"><div><h2>Daily visits</h2><p class="sub">Recorded activity</p></div><select id="analytics-range" aria-label="Analytics date range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></div><div id="analytics-chart"></div></div><div class="panel"><div class="panel-head"><div><h2>Most visited sections</h2><p class="sub">Shares of recorded page views</p></div></div><div id="pages-chart"></div></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Sponsor performance</h2><p class="sub">Recorded sponsor impressions and interactions.</p></div></div><div id="sponsor-performance"></div></div>
+</section>
+<section id="revenue" class="section">
+ <div class="heading-row"><div><h2>Revenue tracker</h2><p class="sub">Record payments and track monthly sponsorship commitments.</p></div><div class="actions"><button class="button" id="export-revenue">Export CSV</button><button class="button primary" data-new="payment">+ Record payment</button></div></div>
+ <div class="metrics" id="revenue-metrics"></div>
+ <div class="panel"><div class="panel-head"><div><h2>Payment ledger</h2><p class="sub">Manual payment records. No payment is processed.</p></div></div><div class="filters"><select id="r-filter" aria-label="Filter payments"><option value="all">All payments</option><option>Paid</option><option>Unpaid</option></select><input type="month" id="r-month" aria-label="Filter payment month"></div><div id="payment-table"></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Monthly sponsorship breakdown</h2><p class="sub">Active sponsorships, excluding one-time promotions</p></div></div><div id="package-breakdown"></div></div>
+</section>
+<div class="panel"><div class="panel-head"><div><h2>Data backup</h2><p class="sub">Download a private copy of your server records.</p></div><div class="actions"><button class="button" id="backup">Export backup</button></div></div></div>
+</main>
+</div>
+<dialog class="dialog" id="editor"><div class="dialog-inner"><div class="dialog-head"><h2 id="edit-title">Edit record</h2><button class="button" id="close-editor" type="button">Cancel</button></div><form id="edit-form"><div id="edit-fields" class="form-grid"></div><p id="editor-error" class="muted" role="alert"></p><div class="form-actions"><button class="button primary" type="submit">Save changes</button></div></form></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const money=x=>Number(x||0).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const num=x=>Number(x||0).toLocaleString("en-US");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const badge=(x,extra="")=>'<span class="badge '+esc(String(x).toLowerCase())+' '+esc(extra)+'">'+esc(x)+'</span>';
+const day=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"—";
+const fmtTime=v=>{if(!v)return "—";let [h,m]=v.split(":").map(Number);return (h%12||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM")};
+let state={tournaments:[],sponsors:[],payments:[],inquiries:[],activity:[],visits:[]}, csrf="";
+async function api(path,method="GET",data){
+ const opts={method,headers:{"X-CSRF-Token":csrf}};
+ if(data!==undefined){opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(data);}
+ const r=await fetch(path,opts); if(r.status===401){location.replace("/admin");throw Error("Session expired");}
+ const out=await r.json();if(!r.ok)throw Error(typeof out.detail==="string"?out.detail:"Request failed");return out;
+}
+async function refresh(){
+ const data=await api("/admin/api/state");
+ csrf=data.csrf;delete data.csrf;state=data;
+ const today=new Date();state.visits=Array.from({length:14},(_,i)=>{
+  const day=new Date(today);day.setDate(day.getDate()-13+i);
+  const y=day.toISOString().slice(0,10);
+  return state.activity.filter(a=>a.day===y&&a.event==="page_dashboard").reduce((s,a)=>s+a.n,0)
+ });render();
+}
+let storeOK=true;
+let timer;function notify(s){$("toast").textContent=s+(storeOK?"":" (Browser storage unavailable; changes are temporary.)");$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,4300)}
+const types={tournament:"tournaments",sponsor:"sponsors",payment:"payments",inquiry:"inquiries"};
+const monthly=()=>state.sponsors.filter(x=>x.status==="Active").reduce((a,x)=>a+Number(x.price||0),0);
+const paid=()=>state.payments.filter(x=>x.status==="Paid").reduce((a,x)=>a+Number(x.amount||0),0);
+const pending=()=>state.tournaments.filter(x=>x.status==="Pending");
+const feature=(x)=>x.featured&&x.status==="Published";
+const metric=(l,v,h="",cls="")=>'<div class="metric"><div class="label">'+esc(l)+'</div><strong class="value '+cls+'">'+esc(v)+'</strong><div class="hint">'+esc(h)+'</div></div>';
+const table=(heads,rows,empty)=>'<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td colspan="'+heads.length+'" class="empty">'+esc(empty)+'</td></tr>')+'</tbody></table></div>';
+const act=(label,cmd,id,type,cls="")=>'<button type="button" class="button small '+cls+'" data-action="'+cmd+'" data-id="'+esc(id)+'" data-type="'+type+'">'+esc(label)+'</button>';
+const text=(x)=>esc(x||"—");
+function drawChart(id,days){
+ const arr=state.visits.slice(-days), max=Math.max(1,...arr);
+ $(id).innerHTML='<div class="bar-chart">'+arr.map(v=>'<div class="bar-col"><span class="bar-num">'+num(v)+'</span><div class="bar" style="height:'+Math.max(3,v/max*132)+'px"></div></div>').join("")+'</div><div class="bar-labels">'+arr.map((_,i)=>'<span>D'+(state.visits.length-arr.length+i+1)+'</span>').join("")+'</div>';
+}
+function overview(){
+ const active=state.sponsors.filter(s=>s.status==="Active").length;
+ const visits=state.visits.slice(-7).reduce((a,b)=>a+b,0);
+ $("overview-metrics").innerHTML=metric("Website visits",num(visits),"7-day raw dashboard views")+metric("Pending tournaments",pending().length,"Awaiting approval")+metric("Active sponsors",active,"Monthly contracts")+metric("Monthly sponsor revenue",money(monthly()),"Estimated gross recurring","green");
+ drawChart("overview-chart",7);
+ let a=pending().map(t=>'<div class="item"><div><h4>'+text(t.name)+'</h4><p class="sub">'+text(t.lake)+' · '+day(t.date)+'</p></div>'+act("Review","edit",t.id,"tournament","primary")+'</div>');
+ a.push(...state.sponsors.filter(s=>s.status==="Pending").map(s=>'<div class="item"><div><h4>'+text(s.name)+'</h4><p class="sub">'+text(s.package)+' · '+money(s.price)+'/mo</p></div>'+act("Review","edit",s.id,"sponsor")+'</div>'));
+ $("attention").innerHTML=a.join("")||'<p class="muted">All caught up.</p>';
+ $("upcoming").innerHTML=table(["Tournament","Lake / ramp","Date / launch","Status","Actions"],state.tournaments.filter(t=>["Published","Pending"].includes(t.status)).sort((a,b)=>a.date.localeCompare(b.date)).map(t=>'<tr><td><strong>'+text(t.name)+'</strong><small>'+text(t.species)+'</small></td><td>'+text(t.lake)+'<br><small>'+text(t.ramp)+'</small></td><td>'+day(t.date)+'<br><small>'+fmtTime(t.start)+' '+text(t.zone)+'</small></td><td>'+badge(t.status)+(feature(t)?' '+badge("Featured"):"")+'</td><td>'+act("Edit","edit",t.id,"tournament")+'</td></tr>'),"No approved or pending tournaments.");
+ $("overview-revenue").innerHTML='<div class="kpi-pair"><div><span class="muted">Recurring monthly contracts</span><strong>'+money(monthly())+'</strong></div><div><span class="muted">Recorded paid total (all dates)</span><strong>'+money(paid())+'</strong></div></div>';
+}
+function tournaments(){
+ const q=$("t-search").value.trim().toLowerCase(), status=$("t-filter").value;
+ const rows=state.tournaments.filter(t=>(status==="all"||t.status===status)&&[t.name,t.lake,t.ramp,t.organizer].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.date.localeCompare(b.date));
+ $("tournament-table").innerHTML=table(["Tournament","Lake / ramp","Date & times","Status","Actions"],rows.map(t=>'<tr><td><strong>'+text(t.name)+'</strong><small>'+text(t.organizer)+'</small></td><td>'+text(t.lake)+'<br><small>'+text(t.ramp)+'</small></td><td>'+day(t.date)+'<br><small>Registration '+fmtTime(t.register)+' · Start '+fmtTime(t.start)+'<br>Weigh-in '+fmtTime(t.weigh)+' · '+text(t.zone)+'</small></td><td>'+badge(t.status)+(feature(t)?'<br>'+badge("Featured")+'<br><small>'+day(t.featureFrom)+' – '+day(t.featureTo)+'</small>':"")+'</td><td><div class="actions">'+(t.status==="Pending"?act("Approve","approve",t.id,"tournament","primary")+act("Reject","reject",t.id,"tournament"):"")+act("Edit","edit",t.id,"tournament")+act("Remove","remove",t.id,"tournament","danger")+'</div></td></tr>'),"No tournaments match your filters.");
+}
+function sponsors(){
+ $("sponsor-metrics").innerHTML=metric("Active sponsors",state.sponsors.filter(s=>s.status==="Active").length)+metric("Pending sponsors",state.sponsors.filter(s=>s.status==="Pending").length)+metric("Paused sponsors",state.sponsors.filter(s=>s.status==="Paused").length)+metric("Est. monthly recurring",money(monthly()),"From active plans","green");
+ const q=$("s-search").value.trim().toLowerCase(),status=$("s-filter").value;
+ const rows=state.sponsors.filter(s=>(status==="all"||s.status===status)&&[s.name,s.lake,s.placement].join(" ").toLowerCase().includes(q));
+ $("sponsor-table").innerHTML=table(["Business","Package / amount","Placement","Status","Actions"],rows.map(s=>'<tr><td><strong>'+text(s.name)+'</strong><small>'+text(s.contact)+'</small></td><td>'+text(s.package)+'<br><strong>'+money(s.price)+'/mo</strong></td><td>'+text(s.placement)+'<br><small>'+text(s.lake)+'</small></td><td>'+badge(s.status)+'</td><td><div class="actions">'+(s.status==="Active"?act("Pause","pause",s.id,"sponsor"):act("Activate","activate",s.id,"sponsor","primary"))+act("Edit","edit",s.id,"sponsor")+act("Remove","remove",s.id,"sponsor","danger")+'</div></td></tr>'),"No sponsors match your filters.");
+}
+function analytics(){
+ const days=Number($("analytics-range").value), views=state.visits.slice(-days).reduce((a,b)=>a+b,0);
+ const cutoff=new Date();cutoff.setDate(cutoff.getDate()-days+1);
+ const recent=state.activity.filter(a=>a.day>=cutoff.toISOString().slice(0,10));
+ const imp=recent.filter(a=>a.event==="sponsor_view").reduce((n,a)=>n+a.n,0),clicks=recent.filter(a=>["sponsor_website","sponsor_call","sponsor_directions","sponsor_map_pin"].includes(a.event)).reduce((n,a)=>n+a.n,0);
+ $("analytics-metrics").innerHTML=metric("Recorded visits",num(views),days+" days")+metric("Recorded sponsor impressions",num(imp),"Raw recorded count")+metric("Recorded sponsor clicks",num(clicks),"Raw recorded count")+metric("Recorded click-through rate",imp?(clicks/imp*100).toFixed(1)+"%":"0%","Clicks ÷ impressions");
+ drawChart("analytics-chart",days);
+ $("pages-chart").innerHTML=[["Lake levels","lake-levels"],["Tournaments","tournaments"],["Map & GPS","map-tools"],["Gear guides","gear"]].map(([n,k])=>{const all=recent.filter(a=>a.event.startsWith("page_")&&a.event!=="page_dashboard").reduce((sum,a)=>sum+a.n,0);const v=all?Math.round(recent.filter(a=>a.event==="page_"+k).reduce((sum,a)=>sum+a.n,0)/all*100):0;return '<div class="progress-row"><span>'+esc(n)+'</span><div class="track"><div class="fill" style="width:'+v+'%"></div></div><span class="align-right">'+v+'%</span></div>'}).join("");
+ const active=state.sponsors.filter(s=>s.status==="Active");
+ $("sponsor-performance").innerHTML=table(["Sponsor","Impressions","Interactions","CTR"],active.map((s,i)=>{
+ let x=recent.filter(a=>a.sponsor===s.id&&a.event==="sponsor_view").reduce((n,a)=>n+a.n,0),y=recent.filter(a=>a.sponsor===s.id&&["sponsor_website","sponsor_call","sponsor_directions","sponsor_map_pin"].includes(a.event)).reduce((n,a)=>n+a.n,0);return '<tr><td><strong>'+text(s.name)+'</strong><small>'+text(s.placement)+'</small></td><td>'+num(x)+'</td><td>'+num(y)+'</td><td>'+(x?(y/x*100).toFixed(1):0)+'%</td></tr>'}),"No active sponsors to illustrate.");
+}
+function revenue(){
+ let outstanding=state.payments.filter(x=>x.status==="Unpaid").reduce((a,x)=>a+Number(x.amount||0),0);
+ $("revenue-metrics").innerHTML=metric("Monthly recurring estimate",money(monthly()),"Active sponsorships")+metric("Total recorded paid",money(paid()),"All dates","green")+metric("Outstanding payments",money(outstanding),"Manual unpaid ledger")+metric("Payment records",state.payments.length,"Server records");
+ const st=$("r-filter").value,m=$("r-month").value;
+ let data=state.payments.filter(x=>(st==="all"||st===x.status)&&(!m||x.date.startsWith(m))).sort((a,b)=>b.date.localeCompare(a.date));
+ $("payment-table").innerHTML=table(["Payer","Category","Date","Amount","Status","Actions"],data.map(p=>'<tr><td><strong>'+text(p.payer)+'</strong><small>'+text(p.note)+'</small></td><td>'+text(p.category)+'</td><td>'+day(p.date)+'</td><td>'+money(p.amount)+'</td><td>'+badge(p.status)+'</td><td><div class="actions">'+(p.status==="Unpaid"?act("Mark paid","mark-paid",p.id,"payment","primary"):"")+act("Edit","edit",p.id,"payment")+act("Remove","remove",p.id,"payment","danger")+'</div></td></tr>'),"No payment records match your filters.");
+ const pack={};state.sponsors.filter(s=>s.status==="Active").forEach(s=>pack[s.package]=(pack[s.package]||0)+Number(s.price||0));
+ $("package-breakdown").innerHTML=Object.entries(pack).map(([k,v])=>'<div class="summary-line"><span>'+esc(k)+'</span><strong>'+money(v)+'/mo</strong></div>').join("")||'<p class="muted">No active sponsorships.</p>';
+}
+function render(){overview();tournaments();sponsors();analytics();revenue();
+ $("inquiry-table").innerHTML=table(["Business","Email","Package","Area / notes","Date","Actions"],state.inquiries.map(i=>'<tr><td>'+text(i.name)+'</td><td>'+text(i.email)+'</td><td>'+text(i.package)+'</td><td>'+text(i.area)+'<br><small>'+text(i.notes)+'</small></td><td>'+day(i.date)+'</td><td>'+act("Remove","remove",i.id,"inquiry","danger")+'</td></tr>'),"No sponsor inquiries.");
+}
+const tabNames={overview:["Overview","Manage the business from one place."],tournaments:["Tournaments","Review local events and schedule promotions."],sponsors:["Sponsors","Manage advertising partnerships."],inquiries:["Inquiries","Review incoming sponsor requests."],analytics:["Analytics","Understand the audience and sponsor performance."],revenue:["Revenue","Track income and unpaid balances."]};
+function go(tab){if(!tabNames[tab])return;document.querySelectorAll(".section").forEach(e=>e.classList.toggle("active",e.id===tab));document.querySelectorAll("[data-tab]").forEach(e=>{const yes=e.dataset.tab===tab;e.classList.toggle("active",yes);e.setAttribute("aria-current",yes?"page":"false")});$("page-title").textContent=tabNames[tab][0];$("page-subtitle").textContent=tabNames[tab][1];window.scrollTo({top:0,behavior:"smooth"});}
+const schema={
+ tournament:[
+ ["name","Tournament name","text",true],["organizer","Organizer / club","text",true],["lake","Lake","text",true],["ramp","Launch ramp","text",true],["date","Event date","date",true],["zone","Local time zone","select",true,["Eastern","Central"]],["register","Registration opens","time",true],["start","Takeoff","time",true],["weigh","Weigh-in","time",true],["weighPlace","Weigh-in location","text"],["species","Tournament type / species","text"],["fee","Entry fee","text"],["contact","Public organizer contact","text"],["email","Private organizer email","text"],["town","Town / state","text"],["url","Public event website","url"],["status","Listing status","select",true,["Draft","Pending","Published","Rejected"]],["featured","Feature this event","select",true,["No","Yes"]],["featureFrom","Featured start","date"],["featureTo","Featured end","date"],["notes","Event notes","textarea"]
+ ],
+ sponsor:[
+ ["name","Business name","text",true],["package","Sponsorship package","select",true,["Local Business","Lake Partner","Premier","Custom"]],["price","Monthly price ($)","number",true],["status","Status","select",true,["Pending","Active","Paused"]],["lake","Lake / area","text",true],["placement","Ad placement","select",true,["Directory / map","Lake page","Homepage","Multiple placements"]],["contact","Business contact","text"],["url","Website","url"],["logo","Logo URL","url"],["phone","Public phone","text"],["cta","Ad text","text"],["lat","Map latitude","coordinate"],["lon","Map longitude","coordinate"],["starts","Contract start","date"],["ends","Contract end","date"],["notes","Notes","textarea"]
+ ],
+ payment:[
+ ["payer","Payer / business","text",true],["category","Revenue category","select",true,["Sponsorship","Featured tournament","Affiliate","Merchandise","Other"]],["date","Payment date / due date","date",true],["amount","Amount ($)","number",true],["status","Status","select",true,["Unpaid","Paid"]],["note","Notes","textarea"]
+ ]};
+const defaults={tournament:{zone:"Eastern",status:"Pending",featured:false},sponsor:{package:"Local Business",price:19,placement:"Directory / map",status:"Pending"},payment:{category:"Sponsorship",status:"Unpaid"}};
+let editType=null,editId=null;
+function edit(type,id){
+ const spec=schema[type];if(!spec)return;const old=id?state[types[type]].find(x=>x.id===id):defaults[type];if(!old)return;
+ editType=type;editId=id||null;$("edit-title").textContent=(id?"Edit ":"Add ")+type;$("editor-error").textContent="";
+ $("edit-fields").innerHTML=spec.map(([k,label,kind,required,options])=>{
+  let val=k==="featured"?(old[k]?"Yes":"No"):(old[k]??"");
+  const attrs=' name="'+k+'" id="edit-'+k+'"'+(required?' required':'');
+  let field=kind==="select"?'<select'+attrs+'>'+options.map(o=>'<option'+(String(val)===o?' selected':'')+'>'+esc(o)+'</option>').join("")+'</select>':kind==="textarea"?'<textarea'+attrs+' rows="4">'+esc(val)+'</textarea>':'<input'+attrs+' type="'+(kind==="coordinate"?"number":kind)+'" value="'+esc(val)+'"'+(kind==="number"?' min="0" step="0.01"':kind==="coordinate"?' step="any"':"")+' maxlength="500">';
+  return '<label class="field '+(kind==="textarea"?"full":"")+'">'+esc(label)+field+'</label>';
+ }).join("");
+ if(type==="sponsor")$("edit-package").addEventListener("change",()=>{const prices={"Local Business":19,"Lake Partner":39,Premier:79};const v=prices[$("edit-package").value];if(v!=null)$("edit-price").value=v;});
+ $("editor").showModal();
+}
+$("edit-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!editType)return;
+ const record=editId?{...state[types[editType]].find(x=>x.id===editId)}:{};
+ schema[editType].forEach(([k,_,kind])=>{let v=$("edit-"+k).value.trim();record[k]=k==="featured"?v==="Yes":kind==="number"?Number(v):kind==="coordinate"?(v===""?null:Number(v)):v;});
+ let err="";
+ if(editType==="tournament"){
+ if(record.start<record.register||record.weigh<record.start)err="For same-day events, registration must precede takeoff and weigh-in.";
+ if(record.featured&&(!record.featureFrom||!record.featureTo||record.featureFrom>record.featureTo))err="Choose a valid featured start and end date.";
+ }
+ if(editType==="sponsor"&&record.starts&&record.ends&&record.ends<record.starts)err="Contract end must be on or after its start.";
+ if(record.url&&!/^https?:\/\//i.test(record.url))err="Enter an HTTP or HTTPS website URL.";
+ if(err){$("editor-error").textContent=err;return}
+ try{await api("/admin/api/"+types[editType],"POST",record);await refresh();$("editor").close();notify("Record saved.");}catch(e){$("editor-error").textContent=e.message;}
+});
+$("close-editor").addEventListener("click",()=>$("editor").close());
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab){go(b.dataset.tab);return}if(b.dataset.go){go(b.dataset.go);return}
+ if(b.dataset.new){edit(b.dataset.new);return}
+ if(!b.dataset.action)return;const type=b.dataset.type, arr=state[types[type]],record=arr.find(x=>x.id===b.dataset.id);if(!record)return;
+ switch(b.dataset.action){
+ case "edit":edit(type,record.id);return;
+ case "approve":record.status="Published";break;
+ case "reject":record.status="Rejected";break;
+ case "activate":record.status="Active";break;
+ case "pause":record.status="Paused";break;
+ case "mark-paid":record.status="Paid";break;
+ case "remove":if(!confirm("Permanently remove this server record?"))return;try{await api("/admin/api/"+types[type]+"/"+record.id,"DELETE");await refresh();notify("Record removed.");}catch(e){notify(e.message);}return;
+ default:return;
+ }
+ try{await api("/admin/api/"+types[type],"POST",record);await refresh();notify("Record updated.");}catch(e){notify(e.message);await refresh().catch(()=>{});}
+});
+["t-search","t-filter","s-search","s-filter","analytics-range","r-filter","r-month"].forEach(id=>$(id).addEventListener(id.endsWith("search")?"input":"change",render));
+function download(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvCell(v){let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csv(name,rows){download(name,rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8")}
+$("export-revenue").addEventListener("click",()=>csv("anchor-point-revenue.csv",[["Payer","Category","Date","Amount","Status","Notes"],...state.payments.map(p=>[p.payer,p.category,p.date,p.amount,p.status,p.note])]));
+$("export-analytics").addEventListener("click",()=>csv("anchor-point-analytics.csv",[["Day index","Recorded dashboard views"],...state.visits.map((v,i)=>[i+1,v])]));
+$("backup").addEventListener("click",()=>download("anchor-point-backup.json",JSON.stringify(state,null,2),"application/json"));
+$("logout").addEventListener("click",async()=>{try{await api("/admin/logout","POST",{});location.replace("/admin");}catch(e){notify(e.message);}});
+refresh().catch(e=>notify("Could not load server records: "+e.message));
+
+})();
+</script>
+</body>
+</html>
